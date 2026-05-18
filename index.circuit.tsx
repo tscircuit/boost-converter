@@ -12,76 +12,12 @@ const g = (xIn: number, yIn: number) => ({
   y: (yIn - BOARD_CENTER_Y_IN) * INCH,
 })
 
-const rectPad = (
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  ports: string[],
-) => (
-  <smtpad
-    pcbX={x}
-    pcbY={y}
-    layer="top"
-    shape="rect"
-    width={`${width}mm`}
-    height={`${height}mm`}
-    portHints={ports}
-  />
-)
-
-const inductorFootprint = (
-  <footprint>
-    {rectPad(-3, 0, 2.6, 3.5, ["pin1"])}
-    {rectPad(3, 0, 2.6, 3.5, ["pin2"])}
-    <silkscreenrect pcbX={0} pcbY={0} width="7mm" height="6.8mm" />
-  </footprint>
-)
-
-const ss34Footprint = (
-  <footprint>
-    {rectPad(-2.0574, 0, 1.27, 1.471, ["pin1", "anode"])}
-    {rectPad(2.0574, 0, 1.27, 1.471, ["pin2", "cathode"])}
-    <silkscreenrect pcbX={0} pcbY={0} width="4mm" height="2.5mm" />
-  </footprint>
-)
-
-const electrolyticFootprint = (
-  <footprint>
-    {rectPad(0, 1.5989, 2, 1.6, ["pin1", "pos"])}
-    {rectPad(0, -1.5989, 2, 1.6, ["pin2", "neg"])}
-    <silkscreenrect pcbX={0} pcbY={0} width="2.6mm" height="4.8mm" />
-  </footprint>
-)
-
-const feedbackResistorFootprint = (
-  <footprint>
-    {rectPad(-0.6998, 0, 1, 1.1, ["pin1"])}
-    {rectPad(0.6998, 0, 1, 1.1, ["pin2"])}
-  </footprint>
-)
-
-const terminalBlockFootprint = (
-  <footprint>
-    <platedhole
-      pcbX={0}
-      pcbY={2.54}
-      shape="circle"
-      holeDiameter="1.778mm"
-      outerDiameter="3.048mm"
-      portHints={["pin1", "VOUT"]}
-    />
-    <platedhole
-      pcbX={0}
-      pcbY={-2.54}
-      shape="circle"
-      holeDiameter="1.778mm"
-      outerDiameter="3.048mm"
-      portHints={["pin2", "GND"]}
-    />
-    <silkscreenrect pcbX={-0.508} pcbY={0} width="7.62mm" height="10.16mm" />
-  </footprint>
-)
+const inductor7066Footprint = "res_p6mm_pw2.6mm_ph3.5mm"
+const ss34SmaFootprint = "sma_p4.1148mm_pl1.27mm_pw1.471mm"
+const capacitor1206Footprint = "cap_p3.1978mm_pw2mm_ph1.6mm"
+const feedbackResistorFootprint = "0603"
+const terminalBlockFootprint =
+  "pinrow2_p5.08mm_id1.778mm_od3.048mm_nosquareplating"
 
 const inputCap = g(0.265, 0.17795)
 const outputCap = g(0.735, 0.41795)
@@ -93,7 +29,7 @@ const rHigh = g(0.70735, 0.05)
 const usbC = { x: -14.35, y: 0 }
 const cc1 = { x: -9.7, y: 1.25 }
 const cc2 = { x: -9.7, y: -1.75 }
-const terminal = g(1.005, 0.3)
+const terminal = g(1.115, 0.3)
 
 export default () => (
   <board
@@ -148,6 +84,7 @@ export default () => (
     <chip
       name="X1"
       footprint={terminalBlockFootprint}
+      pcbRotation={-90}
       pcbX={terminal.x}
       pcbY={terminal.y}
       schX={7}
@@ -197,7 +134,9 @@ export default () => (
     <inductor
       name="L1"
       inductance="22uH"
-      footprint={inductorFootprint}
+      manufacturerPartNumber="0630CDMCCDS-220MC"
+      supplierPartNumbers={{ jlcpcb: ["C167293"] }}
+      footprint={inductor7066Footprint}
       pcbX={inductor.x}
       pcbY={inductor.y}
       schX={-2.7}
@@ -208,7 +147,7 @@ export default () => (
     <diode
       name="D1"
       manufacturerPartNumber="SS34"
-      footprint={ss34Footprint}
+      footprint={ss34SmaFootprint}
       pcbX={diode.x}
       pcbY={diode.y}
       schX={2.9}
@@ -221,7 +160,8 @@ export default () => (
       capacitance="22uF"
       maxVoltageRating="10V"
       polarized
-      footprint={electrolyticFootprint}
+      footprint={capacitor1206Footprint}
+      pcbRotation={-90}
       pcbX={inputCap.x}
       pcbY={inputCap.y}
       schX={-4}
@@ -234,7 +174,8 @@ export default () => (
       capacitance="22uF"
       maxVoltageRating="35V"
       polarized
-      footprint={electrolyticFootprint}
+      footprint={capacitor1206Footprint}
+      pcbRotation={-90}
       pcbX={outputCap.x}
       pcbY={outputCap.y}
       schX={4.3}
