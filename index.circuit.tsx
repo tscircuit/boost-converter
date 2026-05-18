@@ -1,6 +1,7 @@
 import { MT3608 } from "imports/MT3608"
 import { USBC } from "imports/USBC"
 import { Capacitor1206 } from "imports/Capcitor1206"
+import { Inductor } from "imports/Inductor"
 
 const INCH = 25.4
 const BOARD_W = 1.43 * INCH
@@ -13,9 +14,7 @@ const g = (xIn: number, yIn: number) => ({
   y: (yIn - BOARD_CENTER_Y_IN) * INCH,
 })
 
-const inductor7066Footprint = "res_p6mm_pw2.6mm_ph3.5mm"
 const ss34SmaFootprint = "sma_p4.1148mm_pl1.27mm_pw1.471mm"
-const feedbackResistorFootprint = "0603"
 const terminalBlockFootprint =
   "pinrow2_p5.08mm_id1.778mm_od3.048mm_nosquareplating"
 
@@ -28,7 +27,7 @@ const rLow = g(0.50235, 0.05)
 const rHigh = g(0.70735, 0.05)
 const usbC = { x: -14.35, y: 0 }
 const cc1 = { x: -9.7, y: 1.25 }
-const cc2 = { x: -9.7, y: -1.75 }
+const cc2 = { x: -10, y: -1.75 }
 const terminal = g(1.115, 0.3)
 
 export default () => (
@@ -62,6 +61,8 @@ export default () => (
     <resistor
       name="R_CC1"
       resistance="5.1k"
+      manufacturerPartNumber="0402WGF5101TCE"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
       footprint="0402"
       pcbX={cc1.x}
       pcbY={cc1.y}
@@ -73,6 +74,8 @@ export default () => (
     <resistor
       name="R_CC2"
       resistance="5.1k"
+      manufacturerPartNumber="0402WGF5101TCE"
+      supplierPartNumbers={{ jlcpcb: ["C25905"] }}
       footprint="0402"
       pcbX={cc2.x}
       pcbY={cc2.y}
@@ -131,12 +134,10 @@ export default () => (
       }}
     />
 
-    <inductor
+    <Inductor
       name="L1"
-      inductance="22uH"
       manufacturerPartNumber="0630CDMCCDS-220MC"
       supplierPartNumbers={{ jlcpcb: ["C167293"] }}
-      footprint={inductor7066Footprint}
       pcbX={inductor.x}
       pcbY={inductor.y}
       schX={-2.7}
@@ -178,7 +179,9 @@ export default () => (
     <resistor
       name="R1"
       resistance="62k"
-      footprint={feedbackResistorFootprint}
+      manufacturerPartNumber="0603WAF6202T5E"
+      supplierPartNumbers={{ jlcpcb: ["C23221"] }}
+      footprint="0603"
       pcbX={rHigh.x}
       pcbY={rHigh.y}
       schX={4.8}
@@ -189,7 +192,9 @@ export default () => (
     <resistor
       name="R2"
       resistance="3.3k"
-      footprint={feedbackResistorFootprint}
+      manufacturerPartNumber="0603WAF3301T5E"
+      supplierPartNumbers={{ jlcpcb: ["C22978"] }}
+      footprint="0603"
       pcbX={rLow.x}
       pcbY={rLow.y}
       schX={4.8}
