@@ -1,6 +1,6 @@
 {
   "name": "@tsci/imrishabh18.boost-converter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MT3608 5V-to-12V boost converter copied from the provided EasyEDA Gerbers",
   "main": "index.circuit.tsx",
   "keywords": [

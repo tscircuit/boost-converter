@@ -2,6 +2,7 @@ import { MT3608 } from "imports/MT3608"
 import { USBC } from "imports/USBC"
 import { Capacitor1206 } from "imports/Capcitor1206"
 import { Inductor } from "imports/Inductor"
+import { TerminalConnector } from "imports/TerminalConnector"
 
 const INCH = 25.4
 const BOARD_W = 1.43 * INCH
@@ -15,8 +16,6 @@ const g = (xIn: number, yIn: number) => ({
 })
 
 const ss34SmaFootprint = "sma_p4.1148mm_pl1.27mm_pw1.471mm"
-const terminalBlockFootprint =
-  "pinrow2_p5.08mm_id1.778mm_od3.048mm_nosquareplating"
 
 const inputCap = g(0.265, 0.17795)
 const outputCap = g(0.735, 0.41795)
@@ -84,25 +83,17 @@ export default () => (
       connections={{ pin1: ".USB1 > .B5", pin2: "net.GND" }}
     />
 
-    <chip
+    <TerminalConnector
       name="X1"
-      footprint={terminalBlockFootprint}
-      pcbRotation={-90}
+      manufacturerPartNumber="WJ2EDGV-5.08-2P"
+      supplierPartNumbers={{ jlcpcb: ["C8461"] }}
       pcbX={terminal.x}
       pcbY={terminal.y}
       schX={7}
       schY={0}
-      pinLabels={{ pin1: "VOUT", pin2: "GND" }}
-      connections={{ VOUT: "net.VOUT_12V", GND: "net.GND" }}
-      pinAttributes={{
-        VOUT: {
-          providesPower: true,
-          providesVoltage: "12V",
-          requiresPower: true,
-          requiresVoltage: "12V",
-        },
-        GND: { providesGround: true, requiresGround: true },
-      }}
+      pinLabels={{ pin1: "pin1", pin2: "pin2" }}
+      connections={{ pin1: "net.VOUT_12V", pin2: "net.GND" }}
+      pcbRotation={-270}
     />
 
     <MT3608
@@ -136,8 +127,9 @@ export default () => (
 
     <Inductor
       name="L1"
-      manufacturerPartNumber="0630CDMCCDS-220MC"
-      supplierPartNumbers={{ jlcpcb: ["C167293"] }}
+      displayName="10uH"
+      manufacturerPartNumber="0630CDMCCDS-100MC"
+      supplierPartNumbers={{ jlcpcb: ["C167292"] }}
       pcbX={inductor.x}
       pcbY={inductor.y}
       schX={-2.7}
@@ -147,7 +139,8 @@ export default () => (
 
     <diode
       name="D1"
-      manufacturerPartNumber="SS34"
+      manufacturerPartNumber="SS36"
+      supplierPartNumbers={{ jlcpcb: ["C16015"] }}
       footprint={ss34SmaFootprint}
       pcbX={diode.x}
       pcbY={diode.y}
@@ -201,12 +194,6 @@ export default () => (
       schY={-1.4}
       connections={{ pin1: "net.FB", pin2: "net.GND" }}
     />
-
-    <silkscreentext text="12V" pcbX={9.15} pcbY={4.7} fontSize="1mm" />
-    <silkscreentext text="GND" pcbX={9.2} pcbY={-4.7} fontSize="0.75mm" />
-    <silkscreentext text="22uH" pcbX={-3.3} pcbY={6.3} fontSize="0.8mm" />
-    <silkscreentext text="3k3" pcbX={-4.2} pcbY={-6.6} fontSize="0.75mm" />
-    <silkscreentext text="62k" pcbX={5.2} pcbY={-6.6} fontSize="0.75mm" />
 
     {/* <copperpour connectsTo="net.GND" layer="top" clearance="0.25mm" />
     <copperpour connectsTo="net.GND" layer="bottom" clearance="0.25mm" /> */}
