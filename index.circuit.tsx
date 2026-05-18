@@ -1,5 +1,6 @@
 import { MT3608 } from "imports/MT3608"
 import { USBC } from "imports/USBC"
+import { Capacitor1206 } from "imports/Capcitor1206"
 
 const INCH = 25.4
 const BOARD_W = 1.43 * INCH
@@ -14,7 +15,6 @@ const g = (xIn: number, yIn: number) => ({
 
 const inductor7066Footprint = "res_p6mm_pw2.6mm_ph3.5mm"
 const ss34SmaFootprint = "sma_p4.1148mm_pl1.27mm_pw1.471mm"
-const capacitor1206Footprint = "cap_p3.1978mm_pw2mm_ph1.6mm"
 const feedbackResistorFootprint = "0603"
 const terminalBlockFootprint =
   "pinrow2_p5.08mm_id1.778mm_od3.048mm_nosquareplating"
@@ -155,12 +155,8 @@ export default () => (
       connections={{ anode: "net.SW", cathode: "net.VOUT_12V" }}
     />
 
-    <capacitor
+    <Capacitor1206
       name="C1"
-      capacitance="22uF"
-      maxVoltageRating="10V"
-      polarized
-      footprint={capacitor1206Footprint}
       pcbRotation={-90}
       pcbX={inputCap.x}
       pcbY={inputCap.y}
@@ -169,12 +165,8 @@ export default () => (
       connections={{ pin1: "net.V5", pin2: "net.GND" }}
     />
 
-    <capacitor
+    <Capacitor1206
       name="C2"
-      capacitance="22uF"
-      maxVoltageRating="35V"
-      polarized
-      footprint={capacitor1206Footprint}
       pcbRotation={-90}
       pcbX={outputCap.x}
       pcbY={outputCap.y}
